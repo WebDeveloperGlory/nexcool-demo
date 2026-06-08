@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   Phone,
@@ -62,6 +63,13 @@ const SERVICE_HIGHLIGHTS = [
 ];
 
 const FEATURED = PRODUCTS.slice(0, 3);
+
+// Product icons for fallback
+const productIcons: { [key: string]: string } = {
+  "Meat Display Freezer": "🥩",
+  "Commercial Deep Freezer": "❄️",
+  "Cold Room": "🧊",
+};
 
 function StarRating({ rating }: { rating: number }) {
   return (
@@ -262,15 +270,35 @@ export default function HomePage() {
               custom={i}
               className="card-base card-hover overflow-hidden flex flex-col"
             >
-              {/* Image placeholder */}
-              <div className="relative h-52 bg-linear-to-br from-brand-surface to-brand-card flex items-center justify-center border-b border-brand-border">
+              {/* Product Image */}
+              <div className="relative h-52 bg-linear-to-br from-brand-surface to-brand-card flex items-center justify-center border-b border-brand-border group overflow-hidden">
                 {product.badge && (
-                  <span className="absolute top-3 left-3 text-[10px] font-bold tracking-widest uppercase bg-brand-steel text-white px-3 py-1 rounded-full">
+                  <span className="absolute top-3 left-3 z-10 text-[10px] font-bold tracking-widest uppercase bg-brand-steel text-white px-3 py-1 rounded-full">
                     {product.badge}
                   </span>
                 )}
-                <span className="text-5xl opacity-30">🧊</span>
-                <span className="absolute bottom-3 right-3 chip text-[10px]">
+
+                {product.image ? (
+                  <>
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    />
+                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  </>
+                ) : (
+                  <>
+                    <span className="text-6xl opacity-30 transition-transform duration-500 group-hover:scale-110">
+                      {productIcons[product.name] || "❄️"}
+                    </span>
+                    <div className="absolute inset-0 bg-linear-to-br from-brand-steel/5 to-transparent" />
+                  </>
+                )}
+
+                <span className="absolute bottom-3 right-3 z-10 chip text-[10px]">
                   {product.categoryLabel}
                 </span>
               </div>

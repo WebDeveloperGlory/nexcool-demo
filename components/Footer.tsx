@@ -1,14 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import {
-  Snowflake,
-  Phone,
-  Mail,
-  MapPin,
-  MessageCircle,
-  ArrowUpRight,
-} from "lucide-react";
+import Image from "next/image";
+import { Phone, Mail, MapPin, MessageCircle, ArrowUpRight } from "lucide-react";
 import { COMPANY } from "@/lib/data";
 
 const NAV_LINKS = [
@@ -75,8 +69,14 @@ export default function Footer() {
           {/* Brand col */}
           <div className="lg:col-span-1 flex flex-col gap-5">
             <Link href="/" className="flex items-center gap-3 group w-fit">
-              <div className="w-9 h-9 rounded-xl bg-brand-steel flex items-center justify-center shadow-steel-glow group-hover:scale-105 transition-transform duration-200">
-                <Snowflake className="w-5 h-5 text-white" strokeWidth={2.5} />
+              <div className="w-12 h-9 rounded-sm bg-brand-steel flex items-center justify-center shadow-steel-glow group-hover:scale-105 transition-transform duration-200 overflow-hidden">
+                <Image
+                  src="/logos/logo.jpg"
+                  alt="Nexcool Logo"
+                  width={48}
+                  height={36}
+                  className="object-cover w-full h-full"
+                />
               </div>
               <span className="font-display font-bold text-[17px] text-brand-white tracking-tight">
                 Nex<span className="text-brand-steel">cool</span>

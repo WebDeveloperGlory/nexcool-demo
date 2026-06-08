@@ -49,6 +49,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
+      <head>
+        <meta name="apple-mobile-web-app-title" content="Nexcool" />
+      </head>
       <body
         className={`${inter.variable} ${sora.variable} font-sans bg-brand-charcoal text-brand-white antialiased overflow-x-hidden`}
       >
